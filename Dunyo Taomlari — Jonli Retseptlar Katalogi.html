@@ -1,0 +1,1361 @@
+<!DOCTYPE html>
+<!-- saved from url=(0022)http://localhost:5500/ -->
+<html lang="uz"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Dunyo Taomlari — DummyJSON Recipes API asosida yaratilgan zamonaviy retseptlar katalogi. Qidiruv, filtrlar, sevimlilar, qorong'i rejim va batafsil tayyorlash ko'rsatmalari.">
+  <meta property="og:title" content="Dunyo Taomlari — Jonli Retseptlar Katalogi">
+  <meta property="og:description" content="DummyJSON REST API orqali ishlaydigan zamonaviy HTML, CSS va JavaScript loyihasi.">
+  <meta property="og:type" content="website">
+  <title>Dunyo Taomlari — Jonli Retseptlar Katalogi</title>
+
+  <!-- Inline SVG favicon (qo'shimcha faylsiz) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23c85a32'/%3E%3Cpath d='M20 42h24v4H20zm12-26a12 12 0 0 0-12 12v8h24v-8a12 12 0 0 0-12-12zm0-4a3 3 0 1 1 0 6 3 3 0 0 1 0-6z' fill='%23fff'/%3E%3C/svg%3E">
+
+  <!-- Google Fonts: sarlavhalar uchun Playfair Display, UI uchun Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/css2" rel="stylesheet">
+
+  <!-- Theme miltillashini oldini olish uchun darhol saqlangan mavzuni qo'llaymiz -->
+  <script>
+    (function () {
+      const saved = localStorage.getItem('dunyo-taomlari-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/style.css">
+</head>
+<body class="has-custom-cursor">
+  <!-- ========== YUQORI PANEL (STICKY HEADER) ========== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="http://localhost:5500/#top" class="brand" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 13.87A4 4 0 0 1 7.41 6a5.11 5.11 0 0 1 1.05-1.54 5 5 0 0 1 7.08 0A5.11 5.11 0 0 1 16.59 6 4 4 0 0 1 18 13.87V21H6Z"></path>
+            <line x1="6" y1="17" x2="18" y2="17"></line>
+          </svg>
+        </span>
+        <div>
+          <span class="brand-title">Dunyo Taomlari</span>
+          <span class="brand-subtitle">DummyJSON API • Retseptlar katalogi</span>
+        </div>
+      </a>
+
+      <div class="header-actions">
+        <!-- Jonli API holati belgisi -->
+        <div id="api-status" class="api-status api-status--ok" role="status" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="api-status-text">API: 30/50</span>
+        </div>
+
+        <!-- Sevimli retseptlar tugmasi -->
+        <button type="button" id="favorites-toggle" class="icon-pill" aria-pressed="false" title="Sevimli retseptlarni ko'rish">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="pill-label">Sevimlilar</span>
+          <span id="favorites-count" class="count-badge">0</span>
+        </button>
+
+        <!-- Yorug' / Qorong'i rejim tugmasi -->
+        <button type="button" id="theme-toggle" class="icon-btn" aria-label="Mavzuni almashtirish" title="Yorug' / Qorong'i rejim">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container main-content">
+    <!-- ========== TAVSIYA ETILGAN TAOM (HERO SPOTLIGHT) ========== -->
+    <section id="hero-spotlight" class="hero-card" aria-label="Tavsiya etilgan retsept">
+    <div class="hero-copy">
+      <span class="hero-eyebrow">★ Kun tavsiyasi • Pakistani</span>
+      <h1 class="hero-title">Chicken Biryani</h1>
+      <p class="hero-desc">
+        12 ta masalliqdan iborat, o'rta darajadagi sevimli taom.
+        Taxminiy narxi: <strong>88&nbsp;000 so'm</strong> (to'yimli).
+      </p>
+      <div class="hero-metrics">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 75 daq</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 6 porsiya</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 550 kkal</span>
+        <span style="color: var(--accent)">88&nbsp;000 so'm</span>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" data-open-recipe="11">
+          Retseptni ochish
+        </button>
+        <button type="button" class="btn btn-secondary" id="random-recipe-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8.5" cy="8.5" r="1"></circle><circle cx="15.5" cy="8.5" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="8.5" cy="15.5" r="1"></circle><circle cx="15.5" cy="15.5" r="1"></circle></svg> Tasodifiy taom
+        </button>
+      </div>
+    </div>
+    <div class="hero-media">
+      <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/11.webp" alt="Chicken Biryani">
+    </div>
+  </section>
+
+    <!-- ========== QIDIRUV VA FILTRLAR PANELI ========== -->
+    <section class="controls" aria-label="Qidiruv va filtrlar">
+      <div class="controls-top">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <input type="search" id="search-input" class="search-input" placeholder="Taom nomi, oshxona yoki masalliq qidiring..." autocomplete="off">
+          <kbd class="search-kbd" title="Tezkor qidiruv tugmasi">/</kbd>
+        </div>
+
+        <select id="cuisine-select" class="control-select" aria-label="Oshxona turi"><option value="all">Barcha oshxonalar</option><option value="American">American</option><option value="Asian">Asian</option><option value="Brazilian">Brazilian</option><option value="Greek">Greek</option><option value="Indian">Indian</option><option value="Italian">Italian</option><option value="Japanese">Japanese</option><option value="Korean">Korean</option><option value="Lebanese">Lebanese</option><option value="Mediterranean">Mediterranean</option><option value="Mexican">Mexican</option><option value="Moroccan">Moroccan</option><option value="Pakistani">Pakistani</option><option value="Russian">Russian</option><option value="Smoothie">Smoothie</option><option value="Thai">Thai</option><option value="Turkish">Turkish</option></select>
+
+        <select id="difficulty-select" class="control-select" aria-label="Qiyinlik darajasi">
+          <option value="all">Barcha darajalar</option>
+          <option value="Easy">Oson</option>
+          <option value="Medium">O'rta</option>
+          <option value="Hard">Qiyin</option>
+        </select>
+
+        <select id="sort-select" class="control-select" aria-label="Saralash">
+          <option value="default">Tartib: Standart</option>
+          <option value="rating-desc">Eng yuqori reyting</option>
+          <option value="price-asc">Arzonroq (narx ↑)</option>
+          <option value="price-desc">Qimmatroq (narx ↓)</option>
+          <option value="time-asc">Eng tez tayyorlanadigan</option>
+          <option value="calories-asc">Eng kam kaloriya</option>
+          <option value="calories-desc">Eng to'yimli (kkal ↓)</option>
+          <option value="name-asc">Nomi bo'yicha (A–Z)</option>
+        </select>
+      </div>
+
+      <div class="controls-bottom">
+        <div id="meal-filters" class="meal-filters" role="group" aria-label="Taom turi bo'yicha filtr">
+          <button type="button" class="filter-chip is-active" data-meal="all">Barchasi</button>
+          <button type="button" class="filter-chip" data-meal="Breakfast">Nonushta</button>
+          <button type="button" class="filter-chip" data-meal="Lunch">Tushlik</button>
+          <button type="button" class="filter-chip" data-meal="Dinner">Kechki ovqat</button>
+          <button type="button" class="filter-chip" data-meal="Snack">Gazak</button>
+          <button type="button" class="filter-chip" data-meal="Dessert">Shirinlik</button>
+        </div>
+
+        <button type="button" id="clear-filters-btn" class="text-reset-btn" hidden="">
+          Filtrlarni tozalash
+        </button>
+      </div>
+    </section>
+
+    <!-- ========== QISQA STATISTIKA QATORI ========== -->
+    <section class="stats-bar" aria-label="Natijalar statistikasi">
+      <div class="stat-item">
+        <span class="stat-label">Ko'rsatilmoqda</span>
+        <strong id="stat-count">30 ta retsept</strong>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">O'rtacha reyting</span>
+        <strong id="stat-rating">★ 4.6</strong>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">O'rtacha narx</span>
+        <strong id="stat-price">63&nbsp;000 so'm</strong>
+      </div>
+      <div class="stat-item">
+        <span class="stat-label">O'rtacha kkal</span>
+        <strong id="stat-calories">331 kkal</strong>
+      </div>
+    </section>
+
+    <!-- ========== XATOLIK HOLATI ========== -->
+    <section id="error-box" class="state-box state-box--error" hidden="">
+      <div class="state-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <line x1="12" y1="8" x2="12" y2="12"></line>
+          <line x1="12" y1="16" x2="12.01" y2="16"></line>
+        </svg>
+      </div>
+      <h2 class="state-title">API bilan bog'lanishda xatolik yuz berdi</h2>
+      <p id="error-message" class="state-text">Internet aloqangizni tekshirib, qayta urinib ko'ring.</p>
+      <button type="button" id="retry-btn" class="btn btn-primary">Qayta urinish</button>
+    </section>
+
+    <!-- ========== BO'SH NATIJA HOLATI ========== -->
+    <section id="empty-box" class="state-box" hidden="">
+      <div class="state-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <h2 id="empty-title" class="state-title">Mos retsept topilmadi</h2>
+      <p id="empty-text" class="state-text">Qidiruv so'zini o'zgartiring yoki filtrlarni tozalab ko'ring.</p>
+      <button type="button" id="reset-btn" class="btn btn-secondary">Barchasini ko'rsatish</button>
+    </section>
+
+    <!-- ========== RETSEPT KARTOCHKALARI ========== -->
+    <section id="recipes-grid" class="recipes-grid" aria-live="polite" aria-label="Retseptlar ro'yxati">
+        <article class="recipe-card" data-recipe-id="1">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/1.webp" alt="Classic Margherita Pizza" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Italian</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="1" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="98 ta baho">
+              <span>★</span>4.6
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Classic Margherita Pizza</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 35 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 300 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Pizza</span><span class="tag">#Italian</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">54&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="2">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/2.webp" alt="Vegetarian Stir-Fry" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Asian</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="2" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="26 ta baho">
+              <span>★</span>4.7
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Vegetarian Stir-Fry</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 35 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 3 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 250 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Vegetarian</span><span class="tag">#Stir-fry</span><span class="tag">#Asian</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">65&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="3">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/3.webp" alt="Chocolate Chip Cookies" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">American</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="3" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="13 ta baho">
+              <span>★</span>4.9
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Chocolate Chip Cookies</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 25 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 24 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 150 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Cookies</span><span class="tag">#Dessert</span><span class="tag">#Baking</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">37&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--light">Yengil</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="4">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/4.webp" alt="Chicken Alfredo Pasta" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Italian</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="4" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="82 ta baho">
+              <span>★</span>4.9
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Chicken Alfredo Pasta</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 35 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 500 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Pasta</span><span class="tag">#Chicken</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">74&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--hearty">To'yimli</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="5">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/5.webp" alt="Mango Salsa Chicken" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Mexican</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="5" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="63 ta baho">
+              <span>★</span>4.9
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Mango Salsa Chicken</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 40 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 3 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 380 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Chicken</span><span class="tag">#Salsa</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">60&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="6">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/6.webp" alt="Quinoa Salad with Avocado" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Mediterranean</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="6" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="59 ta baho">
+              <span>★</span>4.4
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Quinoa Salad with Avocado</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 35 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 280 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Salad</span><span class="tag">#Quinoa</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">46&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="7">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/7.webp" alt="Tomato Basil Bruschetta" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Italian</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="7" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="95 ta baho">
+              <span>★</span>4.7
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Tomato Basil Bruschetta</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 25 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 6 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 120 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Bruschetta</span><span class="tag">#Italian</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">33&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--light">Yengil</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="8">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/8.webp" alt="Beef and Broccoli Stir-Fry" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Asian</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="8" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="58 ta baho">
+              <span>★</span>4.7
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Beef and Broccoli Stir-Fry</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 35 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 380 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Beef</span><span class="tag">#Stir-fry</span><span class="tag">#Asian</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">87&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="9">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/9.webp" alt="Caprese Salad" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Italian</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="9" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="82 ta baho">
+              <span>★</span>4.6
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Caprese Salad</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 10 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 2 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 200 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Salad</span><span class="tag">#Caprese</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">38&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--light">Yengil</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="10">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/10.webp" alt="Shrimp Scampi Pasta" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Italian</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="10" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="5 ta baho">
+              <span>★</span>4.3
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Shrimp Scampi Pasta</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 35 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 3 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 400 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Pasta</span><span class="tag">#Shrimp</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">85&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="11">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/11.webp" alt="Chicken Biryani" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Pakistani</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="11" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="32 ta baho">
+              <span>★</span>5.0
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Chicken Biryani</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 75 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 6 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 550 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Biryani</span><span class="tag">#Chicken</span><span class="tag">#Main course</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">88&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--hearty">To'yimli</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="12">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/12.webp" alt="Chicken Karahi" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Pakistani</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="12" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="68 ta baho">
+              <span>★</span>4.8
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Chicken Karahi</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 50 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 420 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Chicken</span><span class="tag">#Karahi</span><span class="tag">#Main course</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">77&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--hearty">To'yimli</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="13">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/13.webp" alt="Aloo Keema" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Pakistani</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="13" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="53 ta baho">
+              <span>★</span>4.6
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Aloo Keema</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 60 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 5 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 380 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Keema</span><span class="tag">#Potatoes</span><span class="tag">#Main course</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">96&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="14">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/14.webp" alt="Chapli Kebabs" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Pakistani</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="14" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="98 ta baho">
+              <span>★</span>4.7
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Chapli Kebabs</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 50 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 320 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Kebabs</span><span class="tag">#Beef</span><span class="tag">#Indian</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">83&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="15">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/15.webp" alt="Saag (Spinach) with Makki di Roti" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Pakistani</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="15" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="86 ta baho">
+              <span>★</span>4.3
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Saag (Spinach) with Makki di Roti</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 70 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 3 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 280 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Saag</span><span class="tag">#Roti</span><span class="tag">#Main course</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">67&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="16">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/16.webp" alt="Japanese Ramen Soup" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Japanese</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="16" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="38 ta baho">
+              <span>★</span>4.9
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Japanese Ramen Soup</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 45 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 2 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 480 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Ramen</span><span class="tag">#Japanese</span><span class="tag">#Soup</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">81&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--hearty">To'yimli</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="17">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/17.webp" alt="Moroccan Chickpea Tagine" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Moroccan</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="17" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="50 ta baho">
+              <span>★</span>4.5
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Moroccan Chickpea Tagine</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 45 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 320 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Tagine</span><span class="tag">#Chickpea</span><span class="tag">#Moroccan</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">67&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="18">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/18.webp" alt="Korean Bibimbap" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Korean</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="18" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="56 ta baho">
+              <span>★</span>4.9
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Korean Bibimbap</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 50 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 2 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 550 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Bibimbap</span><span class="tag">#Korean</span><span class="tag">#Rice</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">81&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--hearty">To'yimli</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="19">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/19.webp" alt="Greek Moussaka" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Greek</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="19" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="26 ta baho">
+              <span>★</span>4.3
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Greek Moussaka</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 90 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 6 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 420 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Moussaka</span><span class="tag">#Greek</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">92&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--hearty">To'yimli</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="20">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/20.webp" alt="Butter Chicken (Murgh Makhani)" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Pakistani</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="20" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="44 ta baho">
+              <span>★</span>4.5
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Butter Chicken (Murgh Makhani)</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 55 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 480 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Butter chicken</span><span class="tag">#Curry</span><span class="tag">#Indian</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">82&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--hearty">To'yimli</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="21">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/21.webp" alt="Thai Green Curry" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Thai</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="21" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="18 ta baho">
+              <span>★</span>4.2
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Thai Green Curry</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 50 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 480 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Curry</span><span class="tag">#Thai</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">78&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--hearty">To'yimli</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="22">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/22.webp" alt="Mango Lassi" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Indian</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="22" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="15 ta baho">
+              <span>★</span>4.7
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Mango Lassi</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 10 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 2 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 180 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Lassi</span><span class="tag">#Mango</span><span class="tag">#Indian</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">27&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--light">Yengil</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="23">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/23.webp" alt="Italian Tiramisu" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Italian</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="23" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="0 ta baho">
+              <span>★</span>4.6
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Italian Tiramisu</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 30 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 6 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 350 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Tiramisu</span><span class="tag">#Italian</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">50&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="24">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/24.webp" alt="Turkish Kebabs" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Turkish</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="24" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="78 ta baho">
+              <span>★</span>4.6
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Turkish Kebabs</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 40 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 280 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Kebabs</span><span class="tag">#Turkish</span><span class="tag">#Grilling</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">70&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="25">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/25.webp" alt="Blueberry Banana Smoothie" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Smoothie</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="25" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="30 ta baho">
+              <span>★</span>4.8
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Blueberry Banana Smoothie</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 10 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 1 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 220 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Smoothie</span><span class="tag">#Blueberry</span><span class="tag">#Banana</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">28&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--light">Yengil</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="26">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/26.webp" alt="Mexican Street Corn (Elote)" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Mexican</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="26" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="2 ta baho">
+              <span>★</span>4.6
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Mexican Street Corn (Elote)</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 30 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 180 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Elote</span><span class="tag">#Mexican</span><span class="tag">#Street food</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">30&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--light">Yengil</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="27">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/27.webp" alt="Russian Borscht" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Russian</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="27" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="39 ta baho">
+              <span>★</span>4.3
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Russian Borscht</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 70 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 6 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 220 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Borscht</span><span class="tag">#Russian</span><span class="tag">#Soup</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">59&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--light">Yengil</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="28">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/28.webp" alt="South Indian Masala Dosa" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Indian</span>
+              <span class="badge badge--medium">O'rta</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="28" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="96 ta baho">
+              <span>★</span>4.4
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">South Indian Masala Dosa</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 60 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 4 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 320 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Dosa</span><span class="tag">#Indian</span><span class="tag">#Asian</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">71&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="29">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/29.webp" alt="Lebanese Falafel Wrap" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Lebanese</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="29" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="84 ta baho">
+              <span>★</span>4.7
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Lebanese Falafel Wrap</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 25 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 2 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 400 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Falafel</span><span class="tag">#Lebanese</span><span class="tag">#Wrap</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">58&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--balanced">O'rtacha</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      
+        <article class="recipe-card" data-recipe-id="30">
+          <div class="card-media">
+            <img src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/30.webp" alt="Brazilian Caipirinha" loading="lazy">
+            <div class="card-badges">
+              <span class="badge badge--cuisine">Brazilian</span>
+              <span class="badge badge--easy">Oson</span>
+            </div>
+            <button type="button" class="fav-btn " data-fav-id="30" aria-label="Sevimlilarga qo'shish" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+            </button>
+            <div class="card-rating" title="55 ta baho">
+              <span>★</span>4.4
+            </div>
+          </div>
+
+          <div class="card-body">
+            <h2 class="card-title">Brazilian Caipirinha</h2>
+            <div class="card-meta">
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg> 5 daq</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle></svg> 1 porsiya</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg> 150 kkal</span>
+            </div>
+            <div class="card-tags">
+              <span class="tag">#Caipirinha</span><span class="tag">#Brazilian</span><span class="tag">#Cocktail</span>
+            </div>
+            <div class="card-price-row">
+              <span class="card-price">25&nbsp;000 so'm<small>/ porsiya</small></span>
+              <span class="kcal-pill kcal-pill--light">Yengil</span>
+            </div>
+            <button type="button" class="card-action">
+              <span>Batafsil ko'rish</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+    <!-- ========== QO'SHIMCHA YUKLASH (PAGINATION) ========== -->
+    <div id="load-more-wrap" class="load-more-wrap">
+      <div class="progress-track" aria-hidden="true">
+        <div id="pagination-bar" class="progress-fill" style="width: 60%;"></div>
+      </div>
+      <p id="pagination-info" class="pagination-info">30 / 50 ta retsept yuklandi — yana 20 ta mavjud</p>
+      <button type="button" id="load-more-btn" class="btn btn-secondary">
+        Ko'proq retsept yuklash
+      </button>
+    </div>
+  </main>
+
+  <!-- ========== BATAFSIL RETSEPT OYNASI (MODAL) ========== -->
+  <div id="recipe-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden="">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-dialog">
+      <button type="button" id="modal-close-btn" class="modal-close" aria-label="Yopish" data-close-modal="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ========== YUQORIGA QAYTISH TUGMASI ========== -->
+  <button type="button" id="scroll-top-btn" class="scroll-top-btn" aria-label="Yuqoriga qaytish" hidden="">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- ========== MAXSUS KURSOR ANIMATSIYASI (FAQAT DESKTOP) ========== -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true" style="transform: translate3d(732px, 48px, 0px); opacity: 0;"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true" style="transform: translate3d(732px, 48px, 0px); opacity: 0;">
+    <span id="cursor-label" class="cursor-label"></span>
+  </div>
+
+  <!-- ========== BILDIRISHNOMA (TOAST) ========== -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <p class="footer-brand">Dunyo Taomlari</p>
+        <p class="footer-copy">
+          Ma'lumotlar manbasi:
+          <a href="https://dummyjson.com/recipes" target="_blank" rel="noopener noreferrer">dummyjson.com/recipes</a>
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="https://dummyjson.com/docs/recipes" target="_blank" rel="noopener noreferrer">API hujjatlari</a>
+        <span aria-hidden="true">•</span>
+        <span>Console tekshirish: <kbd>F12</kbd></span>
+        <span aria-hidden="true">•</span>
+        <span>Tezkor qidiruv: <kbd>/</kbd></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./Dunyo Taomlari — Jonli Retseptlar Katalogi_files/script.js.Без названия"></script>
+
+
+</body></html>
